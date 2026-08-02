@@ -16,7 +16,7 @@ echo "======================================================="
 
 if [ -d "logs" ]
 then
-   echo "Log Directory Fonnd. Ready to save telemetry."
+   echo "Log Directory Found. Ready to save telemetry."
 else 
     echo "Log Directory Missing, Creating log directory now..."
     mkdir logs
