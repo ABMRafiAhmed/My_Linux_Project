@@ -25,3 +25,8 @@ fi
 echo "Report generated at $CURRENT_DATE by $USER_NAME" >> logs/activity.log
 echo "Log saved to logs/activity.log"
 
+echo "-------------------------------------------------------------------"
+echo "                            MEMORY TELEMETRY                       "
+echo "-------------------------------------------------------------------"
+free -h
+
