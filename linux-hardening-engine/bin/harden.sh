@@ -75,3 +75,24 @@ ufw allow 22/tcp comment 'OpenSSH Server'
 ufw --force enable
 
 echo "[+] Firewall baseline applied and active."
+
+
+
+
+echo "[*] Hardening sensitive system file permissions...."
+# enfore strict ownership and file permission
+chown root:root /etc/passwd /etc/shadow /etc/gshadow /etc/group
+chmod 644 /etc/passwd
+chmod 644 /etc/group
+chmod 600 /etc/shadow
+chmod 600 /etc/gshadow
+
+echo "[+] Critical auth file permission locked down."
+
+#scan and audit SUID/SGID binaries on the system.
+echo  "[*] Auditing SUID binaries on the system..."
+SUID_LOG="/var/log/suid_audit.log"
+
+#search entire root filesystem for SUID files and write list to log
+find / -xdev \( -perm -4000 -o -perm -2000 \) -type f 2>/dev/null > "$SUID_LOG"
+echo "[*] SUID/SGID binary scan logged to $SUID_LOG."
