@@ -53,3 +53,25 @@ else
      cp "$BACKUP_CONFIG" "$SSHD_CONFIG"
      exit 1
 fi
+
+
+
+echo "[*] Configuring host firewall baseline......"
+
+#install  ufw if missing 
+if ! command -v ufw &> /dev/null; then 
+     echo "[*] UFW not detected. Installing...."
+     apt-get update -y && apt-get install ufw -y 
+fi
+
+# baseline policies
+ufw default deny incoming
+ufw default allow outgoing
+
+# permit SSH explicitly
+ufw allow 22/tcp comment 'OpenSSH Server'
+
+#enable firewall bypassing
+ufw --force enable
+
+echo "[+] Firewall baseline applied and active."
