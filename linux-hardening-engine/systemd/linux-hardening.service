@@ -1,0 +1,11 @@
+[Unit]
+Description=Automated Linux Security Hardening Engine
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/rafiahmedabm/My_Linux_Project/linux-hardening-engine/bin/harden.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
